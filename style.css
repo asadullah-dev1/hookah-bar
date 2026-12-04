@@ -1,0 +1,84 @@
+/* ---------- Basic setup ---------- */
+:root {
+  --cream: #f6efc8;
+  --ink: #2b2a1f;
+  --lime: #d9f08a;
+  --blue: #5b5ce6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #111;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Video and canvas fill the whole screen */
+video, canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+video { object-fit: cover; transform: scaleX(-1); } /* mirror, like a real mirror */
+canvas { pointer-events: none; }                    /* clicks go through the canvas */
+
+/* ---------- Top-left: logo and card ---------- */
+#logo { position: fixed; top: 18px; left: 22px; color: #fff; text-shadow: 0 1px 6px #0007; }
+#logo h1 { font-size: 26px; font-weight: 400; }
+#logo h1 i { opacity: 0.6; }
+#logo small { display: block; font-size: 10px; letter-spacing: 0.22em; opacity: 0.7; margin-top: 2px; }
+
+#card {
+  position: fixed; top: 82px; left: 22px; max-width: 230px;
+  padding: 12px 16px; border-radius: 12px;
+  background: var(--cream); color: var(--ink);
+  font-size: 13px; line-height: 1.4;
+  box-shadow: 0 4px 14px #0004;
+}
+#rounds { margin-top: 8px; font-size: 12px; opacity: 0.7; }
+
+/* ---------- Top-right: steps ---------- */
+#steps {
+  position: fixed; top: 22px; right: 26px; width: min(340px, 60vw);
+  text-align: right; color: var(--lime); text-shadow: 0 1px 8px #000a;
+}
+#stepLabel { font-size: 11px; letter-spacing: 0.2em; opacity: 0.85; }
+#stepText  { font-size: 22px; font-style: italic; margin-top: 6px; line-height: 1.25; }
+#bar { height: 3px; margin-top: 10px; background: #ffffff40; border-radius: 2px; overflow: hidden; }
+#barFill { height: 100%; width: 0%; background: var(--blue); transition: width 0.1s linear; }
+
+/* ---------- Lips meter (shown only when the pipe is on your mouth) ---------- */
+#meter {
+  display: none;
+  position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
+  width: 220px; text-align: center; color: #fff; text-shadow: 0 1px 6px #000a;
+  font-size: 12px; letter-spacing: 0.08em;
+}
+#meterTrack { height: 8px; margin-top: 6px; background: #ffffff40; border-radius: 4px; overflow: hidden; }
+#meterFill { height: 100%; width: 0%; background: #ffb454; transition: width 0.08s linear, background 0.15s; }
+#meterFill.ok { background: #7ee787; }
+
+/* ---------- Bottom buttons ---------- */
+#pills {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+}
+.pill {
+  border: 0; padding: 9px 18px; border-radius: 20px;
+  background: var(--cream); color: var(--ink);
+  font: inherit; font-size: 13px; cursor: pointer;
+  box-shadow: 0 3px 10px #0004;
+}
+.pill:hover { filter: brightness(1.05); }
+.pill:disabled { opacity: 0.6; cursor: wait; }
+
+/* ---------- Start screen ---------- */
+#start {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; text-align: center;
+  background: #17160f; color: #fff;
+}
+#start h2 { font-size: 38px; font-weight: 400; }
+#start h2 i { opacity: 0.6; }
+#start p { max-width: 420px; opacity: 0.75; line-height: 1.5; }
+#msg { min-height: 1.2em; max-width: 420px; font-size: 14px; color: #fff; }
+#msg.error { color: #ffb4a8; }

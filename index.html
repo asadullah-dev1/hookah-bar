@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Hookah Baar - a virtual hookah lounge using webcam hand and face tracking." />
+  <title>Hookah Baar – The Online Hookah Lounge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Camera video (mirrored) and the canvas we draw the hookah on -->
+  <video id="video" playsinline muted></video>
+  <canvas id="canvas"></canvas>
+
+  <!-- Logo and info card -->
+  <header id="logo">
+    <h1>Asad Hookah <i>Baar</i></h1>
+    <small>LOUNGE FOR MY SMOKER FRIENDS BY ASAD </small>
+  </header>
+  <aside id="card">
+    Pick up the pipe, bring it to your mouth, breathe in, then blow it out.
+    <div id="rounds">Rounds completed: 0</div>
+  </aside>
+
+  <!-- Step instructions (top right) -->
+  <section id="steps">
+    <div id="stepLabel">STEP 1 OF 3</div>
+    <div id="stepText">Place your hand around the pipe and pick it up</div>
+    <div id="bar"><div id="barFill"></div></div>
+  </section>
+
+  <!-- Bottom buttons -->
+  <nav id="pills">
+    <button class="pill" id="resetBtn">Restart round</button>
+    <button class="pill" id="flavourBtn">Flavour: Mint</button>
+    <button class="pill" id="soundBtn">Sound: On</button>
+  </nav>
+
+  <!-- Start screen (a button click is needed to allow camera + sound) -->
+  <div id="start">
+    <h2>Asad Hookah <i>Baar</i></h2>
+    <p>
+      A virtual hookah lounge in your browser. Nothing is real here –
+      just your webcam, hand tracking and some pretend smoke.
+    </p>
+    <button class="pill" id="startBtn">Start camera</button>
+    <div id="msg"></div>
+  </div>
+
+  <!-- type="module" lets us use import in script.js -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
+
+
