@@ -32,11 +32,8 @@ The camera only works on `localhost` or `https`, so do **not** double-click the 
 2. Right-click `index.html` → **Open with Live Server**.
 3. Click **Start camera** and allow camera access.
 
-**Option 2 – Python**
-```bash
-python -m http.server 8000
-```
-Then open http://localhost:8000
+**Option 2 –
+https://asad-hookah-baar.netlify.app/
 
 You need internet the first time, because the tracking models are downloaded from the web.
 
